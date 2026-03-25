@@ -1,0 +1,149 @@
+<%- include('./partials/header.ejs') %>
+
+<div style="max-width: 900px; margin: 0 auto; width: 100%;">
+    <div style="margin-bottom: 30px;">
+        <h2 class="page-title">Requests Manager</h2>
+        <p class="page-subtitle">Manage all incoming skill exchange proposals and track the status of your sent requests.</p>
+    </div>
+
+    <div class="card-app" style="padding: 0; overflow: hidden;">
+        <div style="display: flex; border-bottom: 1px solid var(--border); background: #f8fafc;">
+            <button class="tab-btn active" onclick="showTab('incoming')" style="flex: 1; padding: 20px; font-size: 1.1rem; font-weight: 600; border: none; background: transparent; cursor: pointer; color: var(--primary); outline: none; transition: background 0.2s;">
+                <i class="fa-solid fa-inbox" style="margin-right: 8px;"></i> Incoming Requests
+            </button>
+            <button class="tab-btn" onclick="showTab('outgoing')" style="flex: 1; padding: 20px; font-size: 1.1rem; font-weight: 600; border: none; background: transparent; border-left: 1px solid var(--border); cursor: pointer; color: #64748b; outline: none; transition: background 0.2s;">
+                <i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Outgoing Requests
+            </button>
+        </div>
+
+        <div id="incoming" class="tab-content" style="padding: 30px;">
+            <% if(incoming.length === 0) { %>
+                <div style="text-align: center; color: #94a3b8; padding: 40px;">
+                    <i class="fa-solid fa-envelope-open" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <h3 style="margin:0 0 10px 0;">No incoming requests right now.</h3>
+                    <p>Keep your profile active and updated to attract more learners!</p>
+                </div>
+            <% } %>
+            
+            <% incoming.forEach(r => { %>
+                <div style="border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                        <div style="display: flex; gap: 15px;">
+                            <div class="avatar-md" style="width: 50px; height: 50px; border-radius: 50%; background: #e0f2fe; color: #0284c7; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;"><%= r.sender.name.charAt(0).toUpperCase() %></div>
+                            <div>
+                                <strong style="font-size: 1.1rem; color: var(--primary); display: block;"><%= r.sender.name %></strong>
+                                <span style="font-size: 0.85rem; color: #64748b;"><%= r.createdAt.toDateString() %></span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="app-badge <%= r.status.toLowerCase() %>" style="
+                                <%= r.status === 'Pending' ? 'background: #fef9c3; color: #ca8a04; border: 1px solid #fef08a;' : '' %>
+                                <%= r.status === 'Accepted' ? 'background: #dcfce7; color: #16a34a; border: 1px solid #bbf7d0;' : '' %>
+                                <%= r.status === 'Declined' ? 'background: #fee2e2; color: #ef4444; border: 1px solid #fecaca;' : '' %>
+                                <%= r.status === 'Cancelled' ? 'background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0;' : '' %>
+                            "><%= r.status %></span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0 0 10px 0; font-size: 0.95rem; color: #475569;"><strong>Wants:</strong> <span class="app-badge request"><%= r.skillRequested %></span></p>
+                        <p style="margin: 0; font-size: 0.95rem; color: #475569;"><strong>Offers:</strong> <span class="app-badge offer"><%= r.skillOffered %></span></p>
+                    </div>
+
+                    <% if (r.message) { %>
+                        <div style="position: relative; padding-left: 15px; border-left: 3px solid #e2e8f0; margin-bottom: 20px;">
+                            <i class="fa-solid fa-quote-left" style="color: #cbd5e1; position: absolute; left: 10px; top: -5px; font-size: 0.8rem; background: white;"></i>
+                            <p style="margin: 0; font-style: italic; color: #64748b; font-size: 0.95rem;"><%= r.message %></p>
+                        </div>
+                    <% } %>
+
+                    <% if (r.status === 'Pending') { %>
+                        <div style="display: flex; gap: 10px; border-top: 1px solid var(--border); padding-top: 15px;">
+                            <form action="/requests/update/<%= r._id %>" method="POST" style="flex: 1;">
+                                <input type="hidden" name="status" value="Accepted">
+                                <button type="submit" class="btn-app primary full-width"><i class="fa-solid fa-check"></i> Accept Proposal</button>
+                            </form>
+                            <form action="/requests/update/<%= r._id %>" method="POST" style="flex: 1;">
+                                <input type="hidden" name="status" value="Declined">
+                                <button type="submit" class="btn-app outline full-width"><i class="fa-solid fa-xmark"></i> Decline</button>
+                            </form>
+                        </div>
+                    <% } %>
+                </div>
+            <% }) %>
+        </div>
+
+        <div id="outgoing" class="tab-content" style="padding: 30px; display: none;">
+            <% if(outgoing.length === 0) { %>
+                <div style="text-align: center; color: #94a3b8; padding: 40px;">
+                    <i class="fa-solid fa-paper-plane" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <h3 style="margin:0 0 10px 0;">No outgoing requests.</h3>
+                    <p>Start browsing users to send skill swap proposals!</p>
+                </div>
+            <% } %>
+
+            <% outgoing.forEach(r => { %>
+                <div style="border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                        <div style="display: flex; gap: 15px;">
+                            <div class="avatar-md" style="width: 50px; height: 50px; border-radius: 50%; background: #fdf4ff; color: #d946ef; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;"><%= r.receiver.name.charAt(0).toUpperCase() %></div>
+                            <div>
+                                <strong style="font-size: 1.1rem; color: var(--primary); display: block;"><%= r.receiver.name %></strong>
+                                <span style="font-size: 0.85rem; color: #64748b;">Sent <%= r.createdAt.toDateString() %></span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="app-badge <%= r.status.toLowerCase() %>" style="
+                                <%= r.status === 'Pending' ? 'background: #fef9c3; color: #ca8a04; border: 1px solid #fef08a;' : '' %>
+                                <%= r.status === 'Accepted' ? 'background: #dcfce7; color: #16a34a; border: 1px solid #bbf7d0;' : '' %>
+                                <%= r.status === 'Declined' ? 'background: #fee2e2; color: #ef4444; border: 1px solid #fecaca;' : '' %>
+                                <%= r.status === 'Cancelled' ? 'background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0;' : '' %>
+                            "><%= r.status %></span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0 0 10px 0; font-size: 0.95rem; color: #475569;"><strong>You Wanted:</strong> <span class="app-badge request"><%= r.skillRequested %></span></p>
+                        <p style="margin: 0; font-size: 0.95rem; color: #475569;"><strong>You Offered:</strong> <span class="app-badge offer"><%= r.skillOffered %></span></p>
+                    </div>
+
+                    <% if (r.status === 'Pending') { %>
+                        <div style="border-top: 1px solid var(--border); padding-top: 15px; text-align: right;">
+                            <form action="/requests/update/<%= r._id %>" method="POST" style="display: inline-block;">
+                                <input type="hidden" name="status" value="Cancelled">
+                                <button type="submit" class="btn-app outline danger"><i class="fa-solid fa-trash-can"></i> Withdraw Request</button>
+                            </form>
+                        </div>
+                    <% } %>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.tab-btn').forEach(el => {
+            el.style.backgroundColor = 'transparent';
+            el.style.color = '#64748b';
+            el.style.borderBottom = 'none';
+        });
+        document.getElementById(tabId).style.display = 'block';
+        
+        let activeBtn = event.currentTarget || document.querySelector('.tab-btn.active');
+        activeBtn.style.backgroundColor = '#ffffff';
+        activeBtn.style.color = 'var(--primary)';
+        activeBtn.style.borderBottom = '2px solid var(--accent)';
+    }
+
+    // Initialize first tab styles
+    document.addEventListener('DOMContentLoaded', () => {
+        let active = document.querySelector('.tab-btn.active');
+        active.style.backgroundColor = '#ffffff';
+        active.style.color = 'var(--primary)';
+        active.style.borderBottom = '2px solid var(--accent)';
+    });
+</script>
+
+<%- include('./partials/footer.ejs') %>

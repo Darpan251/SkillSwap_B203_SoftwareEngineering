@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb+srv://dishusaini182_db_user:9DFkTBCvPiaJ6lLT@cluster0.9wafkyp.mongodb.net/skillswap?retryWrites=true&w=majority&appName=Cluster0
+      - SESSION_SECRET=supersecretkey_skillswap
+    restart: always

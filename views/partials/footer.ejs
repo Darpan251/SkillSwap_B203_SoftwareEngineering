@@ -1,0 +1,20 @@
+    <% if(typeof user !== 'undefined' && user) { %>
+                </div> <!-- End app-content-wrapper -->
+            </div> <!-- End app-main -->
+        </div> <!-- End app-layout -->
+    <% } else { %>
+        </main> <!-- End public-main -->
+        <footer class="public-footer">
+            <div class="container footer-content">
+                <div class="footer-logo"><i class="fa-solid fa-layer-group"></i> SkillSwap</div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Help Center</a>
+                </div>
+            </div>
+            <p class="text-center text-muted text-sm pb-4">&copy; <%= new Date().getFullYear() %> SkillSwap Inc. All rights reserved.</p>
+        </footer>
+    <% } %>
+</body>
+</html>

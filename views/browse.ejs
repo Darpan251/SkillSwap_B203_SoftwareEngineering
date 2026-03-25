@@ -1,0 +1,70 @@
+<%- include('./partials/header.ejs') %>
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px;">
+    <div>
+        <h2 class="page-title">Explore the Knowledge Exchange</h2>
+        <p class="page-subtitle" style="margin: 0;">Find exactly who you need to level up your skillset.</p>
+    </div>
+</div>
+
+<div class="card-app" style="background: white;">
+    <form action="/users/browse" method="GET" style="display: flex; gap: 15px;">
+        <div style="flex:1; display:flex; align-items:center; border: 1px solid var(--border); border-radius: 8px; padding: 0 16px;">
+            <i class="fa-solid fa-magnifying-glass" style="color: #94a3b8;"></i>
+            <input type="text" name="skill" placeholder="Search for skills, e.g., React, Spanish, Piano..." value="<%= typeof query !== 'undefined' ? query : '' %>" style="border:none; padding:16px; width:100%; outline:none; font-size:1rem; font-family:inherit;">
+        </div>
+        <button type="submit" class="btn-app primary" style="padding: 0 30px;"><i class="fa-solid fa-arrow-right"></i> Search Skills</button>
+    </form>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+    <% if (users.length === 0) { %>
+        <div style="grid-column: 1 / -1; padding: 60px; text-align: center; color: #64748b; background: white; border-radius: 12px; border: 1px solid var(--border);">
+            <i class="fa-solid fa-users-slash" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+            <h3>No users found matching your search.</h3>
+            <p>Try adjusting your search terms or browse all users.</p>
+            <a href="/users/browse" class="btn-app outline mt-3">Reset Search</a>
+        </div>
+    <% } %>
+
+    <% users.forEach(u => { %>
+        <div class="card-app" style="display: flex; flex-direction: column; margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                <div class="avatar-md" style="width: 60px; height: 60px; border-radius: 12px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700;">
+                    <%= u.name.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 4px 0; color: var(--primary); font-size: 1.15rem;"><%= u.name %></h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: #64748b;"><%= u.bio ? (u.bio.length > 40 ? u.bio.substring(0,40)+'...' : u.bio) : 'Enthusiastic Learner' %></p>
+                </div>
+            </div>
+            
+            <div style="flex: 1;">
+                <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border);">
+                    <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">They Offer</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <% if(u.offeredSkills.length === 0) { %><span class="app-badge" style="background:#e2e8f0; color:#475569;">None</span><% } %>
+                        <% u.offeredSkills.slice(0, 3).forEach(s => { %>
+                            <span class="app-badge offer"><%= s.name %></span>
+                        <% }) %>
+                        <% if(u.offeredSkills.length > 3) { %><span class="app-badge" style="background:#f1f5f9; color:#64748b;">+<%= u.offeredSkills.length - 3 %></span><% } %>
+                    </div>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+                    <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">They Want</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <% if(u.requestedSkills.length === 0) { %><span class="app-badge" style="background:#e2e8f0; color:#475569;">None</span><% } %>
+                        <% u.requestedSkills.slice(0, 3).forEach(s => { %>
+                            <span class="app-badge request"><%= s.name %></span>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="/users/profile/<%= u._id %>" class="btn-app outline full-width" style="margin-top: 20px;">View Full Profile</a>
+        </div>
+    <% }) %>
+</div>
+
+<%- include('./partials/footer.ejs') %>

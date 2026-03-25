@@ -1,0 +1,94 @@
+<%- include('./partials/header.ejs') %>
+
+<div class="dashboard-hero">
+    <div style="position: relative; z-index: 2;">
+        <h1>Curating your next breakthrough.</h1>
+        <p>Your connections and active skill swaps will appear here. Find experts and offer your own knowledge to grow together.</p>
+        <div style="margin-top: 25px; display: flex; gap: 15px;">
+            <a href="/users/browse" class="btn-app" style="background: white; color: var(--primary);"><i class="fa-solid fa-magnifying-glass"></i> Explore Network</a>
+            <a href="/users/skills" class="btn-app outline" style="border-color: rgba(255,255,255,0.3); color: white;"><i class="fa-solid fa-plus"></i> Add Skill</a>
+        </div>
+    </div>
+    <div style="position: absolute; right: -50px; bottom: -80px; font-size: 20rem; color: rgba(255,255,255,0.05); z-index: 1;">
+        <i class="fa-solid fa-layer-group"></i>
+    </div>
+</div>
+
+<div class="dashboard-grid-main">
+    <div>
+        <h3 class="card-title">Recommended Exchanges</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <% if (typeof recommendedUsers !== 'undefined' && recommendedUsers.length > 0) { %>
+                <% recommendedUsers.forEach(u => { %>
+                    <div class="card-app" style="margin-bottom: 0;">
+                        <div class="user-card-mini" style="border: none; padding: 0; margin-bottom: 15px;">
+                            <div class="avatar-md" style="background: #eff6ff; color: #3b82f6;">
+                                <%= u.name.charAt(0).toUpperCase() %>
+                            </div>
+                            <div class="details">
+                                <h4><%= u.name %></h4>
+                                <p><%= u.bio ? (u.bio.length > 20 ? u.bio.substring(0,20)+'...' : u.bio) : 'Learner' %></p>
+                            </div>
+                        </div>
+                        <div>
+                            <strong style="font-size: 0.8rem; color: #64748b; text-transform: uppercase;">Offers</strong>
+                            <div style="margin-top: 4px; display:flex; flex-wrap:wrap; gap:4px;">
+                                <% if(u.offeredSkills.length === 0) { %><span class="app-badge" style="background:#e2e8f0; color:#475569;">None</span><% } %>
+                                <% u.offeredSkills.slice(0, 2).forEach(s => { %>
+                                    <span class="app-badge offer"><%= s.name %></span>
+                                <% }) %>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <strong style="font-size: 0.8rem; color: #64748b; text-transform: uppercase;">Wants</strong>
+                            <div style="margin-top: 4px; display:flex; flex-wrap:wrap; gap:4px;">
+                                <% if(u.requestedSkills.length === 0) { %><span class="app-badge" style="background:#e2e8f0; color:#475569;">None</span><% } %>
+                                <% u.requestedSkills.slice(0, 2).forEach(s => { %>
+                                    <span class="app-badge request"><%= s.name %></span>
+                                <% }) %>
+                            </div>
+                        </div>
+                        <a href="/users/profile/<%= u._id %>" class="btn-app outline full-width" style="margin-top: 15px; font-size: 0.85rem; padding: 8px;">View Profile</a>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div style="grid-column: 1 / -1; background: #f8fafc; padding: 30px; border-radius: 12px; text-align: center; border: 1px dashed var(--border);">
+                    <i class="fa-solid fa-users" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 10px;"></i>
+                    <h4 style="color: #64748b;">No recommendations yet</h4>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">Waiting for more users to join the platform.</p>
+                </div>
+            <% } %>
+        </div>
+        
+        <div class="card-app" style="margin-top: 24px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h3 style="margin:0 0 5px 0; color: var(--primary);">You're on a learning streak!</h3>
+                <p style="margin:0; color: #64748b; font-size: 0.95rem;">You've logged in for 5 consecutive days.</p>
+            </div>
+            <div style="width: 80px; height: 80px; border-radius: 50%; border: 6px solid #e0f2fe; border-top-color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; color: var(--primary);">
+                5d
+            </div>
+        </div>
+    </div>
+    
+    <div>
+        <div class="card-app">
+            <h3 class="card-title">Activity Score</h3>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 3rem; font-weight: 800; color: var(--accent); line-height: 1;">85</div>
+                <div style="font-size: 0.9rem; color: #64748b; font-weight: 500; margin-top: 5px;">Top 15%</div>
+            </div>
+            <p style="font-size: 0.9rem; color: #64748b; text-align: center;">Based on your recent skill swaps and profile completeness.</p>
+        </div>
+        
+        <div class="card-app">
+            <h3 class="card-title">Quick Links</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="/users/skills" style="display: flex; align-items: center; gap: 10px; color: var(--primary); font-weight: 500; outline: none; text-decoration: none;"><div style="width: 32px; height: 32px; border-radius: 8px; background: #f1f5f9; display:flex; align-items:center; justify-content:center; color: #64748b;"><i class="fa-solid fa-pen-to-square"></i></div> Update Profile</a>
+                <a href="/requests" style="display: flex; align-items: center; gap: 10px; color: var(--primary); font-weight: 500; outline: none; text-decoration: none;"><div style="width: 32px; height: 32px; border-radius: 8px; background: #f1f5f9; display:flex; align-items:center; justify-content:center; color: #64748b;"><i class="fa-regular fa-envelope"></i></div> Check Messages</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('./partials/footer.ejs') %>

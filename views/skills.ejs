@@ -1,0 +1,113 @@
+<%- include('./partials/header.ejs') %>
+
+<div style="max-width: 900px; margin: 0 auto; width: 100%;">
+    <div style="margin-bottom: 30px;">
+        <h2 class="page-title">Manage Your Skills</h2>
+        <p class="page-subtitle">Add or edit the skills you offer and those you want to learn to improve your matchmaking.</p>
+    </div>
+    
+    <form action="/users/skills/update" method="POST">
+        <div class="grid-cols-2">
+            <div class="card-app">
+                <h3 class="card-title" style="color: #0284c7;"><i class="fa-solid fa-arrow-up-right-dots" style="margin-right:8px;"></i> Skills You Offer</h3>
+                <div id="offer-skills-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <% if(typeof fullUser.offeredSkills !== 'undefined' && fullUser.offeredSkills.length > 0) { %>
+                        <% fullUser.offeredSkills.forEach(skill => { %>
+                            <div class="skill-row" style="display: flex; gap: 10px; align-items: center; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; display: block;">Skill Name</label>
+                                    <input type="text" name="offeredSkillName" value="<%= skill.name %>" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                                </div>
+                                <div style="flex: 1.5;">
+                                    <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; display: block;">Proficiency</label>
+                                    <select name="offeredSkillLevel" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                                        <option value="Beginner" <%= skill.level === 'Beginner' ? 'selected' : '' %>>Beginner</option>
+                                        <option value="Intermediate" <%= skill.level === 'Intermediate' ? 'selected' : '' %>>Intermediate</option>
+                                        <option value="Advanced" <%= skill.level === 'Advanced' ? 'selected' : '' %>>Advanced</option>
+                                        <option value="Expert" <%= skill.level === 'Expert' ? 'selected' : '' %>>Expert</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn-app outline danger remove-btn" style="margin-top: 20px; padding: 10px;"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        <% }) %>
+                    <% } %>
+                </div>
+                <button type="button" class="btn-app outline full-width" style="margin-top: 20px; border-style: dashed; color: #0ea5e9; border-color: #0ea5e9;" onclick="addSkillRow('offer-skills-list', 'offered')"><i class="fa-solid fa-plus"></i> Add Another Skill</button>
+            </div>
+            
+            <div class="card-app">
+                <h3 class="card-title" style="color: #16a34a;"><i class="fa-solid fa-arrow-down-long" style="margin-right:8px;"></i> Skills You Want</h3>
+                <div id="request-skills-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <% if(typeof fullUser.requestedSkills !== 'undefined' && fullUser.requestedSkills.length > 0) { %>
+                        <% fullUser.requestedSkills.forEach(skill => { %>
+                            <div class="skill-row" style="display: flex; gap: 10px; align-items: center; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; display: block;">Skill Name</label>
+                                    <input type="text" name="requestedSkillName" value="<%= skill.name %>" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                                </div>
+                                <div style="flex: 1.5;">
+                                    <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; display: block;">Desired Level</label>
+                                    <select name="requestedSkillLevel" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                                        <option value="Beginner" <%= skill.level === 'Beginner' ? 'selected' : '' %>>Beginner</option>
+                                        <option value="Intermediate" <%= skill.level === 'Intermediate' ? 'selected' : '' %>>Intermediate</option>
+                                        <option value="Advanced" <%= skill.level === 'Advanced' ? 'selected' : '' %>>Advanced</option>
+                                        <option value="Expert" <%= skill.level === 'Expert' ? 'selected' : '' %>>Expert</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn-app outline danger remove-btn" style="margin-top: 20px; padding: 10px;"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        <% }) %>
+                    <% } %>
+                </div>
+                <button type="button" class="btn-app outline full-width" style="margin-top: 20px; border-style: dashed; color: #16a34a; border-color: #16a34a;" onclick="addSkillRow('request-skills-list', 'requested')"><i class="fa-solid fa-plus"></i> Add Another Skill</button>
+            </div>
+        </div>
+        
+        <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; margin-top: 10px; box-shadow: 0 -4px 10px rgba(0,0,0,0.02);">
+            <div>
+                <strong style="color: var(--primary);">Save your changes</strong>
+                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">This will update your profile instantly.</p>
+            </div>
+            <button type="submit" class="btn-app primary" style="padding: 12px 30px; font-size: 1.05rem;"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function addSkillRow(containerId, prefix) {
+    const container = document.getElementById(containerId);
+    const row = document.createElement('div');
+    row.className = 'skill-row';
+    row.style = 'display: flex; gap: 10px; align-items: center; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border);';
+    row.innerHTML = `
+        <div style="flex: 2;">
+            <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; display: block;">Skill Name</label>
+            <input type="text" name="${prefix}SkillName" placeholder="E.g. Rust, Spanish" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+        </div>
+        <div style="flex: 1.5;">
+            <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; display: block;">Level</label>
+            <select name="${prefix}SkillLevel" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Expert">Expert</option>
+            </select>
+        </div>
+        <button type="button" class="btn-app outline danger remove-btn" style="margin-top: 20px; padding: 10px;"><i class="fa-solid fa-trash"></i></button>
+    `;
+    container.appendChild(row);
+
+    // Attach listener to new button
+    row.querySelector('.remove-btn').addEventListener('click', function() {
+        row.remove();
+    });
+}
+
+document.querySelectorAll('.remove-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        this.parentElement.remove();
+    });
+});
+</script>
+
+<%- include('./partials/footer.ejs') %>

@@ -1,0 +1,105 @@
+<%- include('./partials/header.ejs') %>
+
+<div style="max-width: 900px; margin: 0 auto; width: 100%;">
+    <div class="profile-banner-app">
+        <div class="avatar-lg"><%= profileUser.name.charAt(0).toUpperCase() %></div>
+        <div class="profile-banner-info" style="flex: 1;">
+            <h1><%= profileUser.name %></h1>
+            <p><i class="fa-solid fa-briefcase"></i> <%= profileUser.bio %></p>
+            <p style="font-size: 0.95rem; opacity: 0.8;"><i class="fa-solid fa-link"></i> <%= profileUser.contactInfo || 'No contact info provided' %></p>
+        </div>
+        <div style="text-align: right;">
+            <% if (user && user.id === profileUser._id.toString()) { %>
+                <a href="/users/settings" class="btn-app outline" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);"><i class="fa-solid fa-pen"></i> Edit Profile</a>
+            <% } else { %>
+                <button class="btn-app" style="background: white; color: var(--primary);" onclick="document.getElementById('requestModal').style.display='flex'"><i class="fa-solid fa-handshake"></i> Send Request</button>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="grid-cols-2">
+        <div class="card-app">
+            <h3 class="card-title">Skills Offered</h3>
+            <% if (profileUser.offeredSkills.length === 0) { %>
+                <div style="padding: 40px; text-align: center; color: #94a3b8; border: 1px dashed var(--border); border-radius: 8px;">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>No skills offered yet.</p>
+                </div>
+            <% } else { %>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <% profileUser.offeredSkills.forEach(s => { %>
+                        <div style="padding: 15px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong style="font-size: 1.1rem; color: var(--primary); display: block;"><%= s.name %></strong>
+                                <span style="font-size: 0.85rem; color: #64748b;">Experience Lever</span>
+                            </div>
+                            <span class="app-badge offer"><%= s.level %></span>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+
+        <div class="card-app">
+            <h3 class="card-title">Skills Wanted</h3>
+            <% if (profileUser.requestedSkills.length === 0) { %>
+                <div style="padding: 40px; text-align: center; color: #94a3b8; border: 1px dashed var(--border); border-radius: 8px;">
+                    <i class="fa-solid fa-clipboard-question" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Not requesting any skills right now.</p>
+                </div>
+            <% } else { %>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <% profileUser.requestedSkills.forEach(s => { %>
+                        <div style="padding: 15px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong style="font-size: 1.1rem; color: var(--primary); display: block;"><%= s.name %></strong>
+                                <span style="font-size: 0.85rem; color: #64748b;">Desired Level</span>
+                            </div>
+                            <span class="app-badge request"><%= s.level %></span>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<% if (user && user.id !== profileUser._id.toString()) { %>
+<!-- Request Modal -->
+<div id="requestModal" style="display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15,23,42,0.8); align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div style="background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); position: relative;">
+        <span onclick="document.getElementById('requestModal').style.display='none'" style="position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: #94a3b8; cursor: pointer; transition: color 0.2s;"><i class="fa-solid fa-xmark"></i></span>
+        
+        <h3 style="margin: 0 0 10px 0; font-size: 1.4rem; color: var(--primary);">Request Exchange</h3>
+        <p style="color: #64748b; margin-bottom: 30px;">Propose a skill swap with <%= profileUser.name %>.</p>
+        
+        <form action="/requests/new" method="POST">
+            <input type="hidden" name="receiverId" value="<%= profileUser._id %>">
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">I want to learn:</label>
+                <select name="skillRequested" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem;">
+                    <option value="" disabled selected>Select an offered skill</option>
+                    <% profileUser.offeredSkills.forEach(s => { %>
+                        <option value="<%= s.name %>"><%= s.name %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">I can teach them:</label>
+                <input type="text" name="skillOffered" required placeholder="E.g. JavaScript" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">Message:</label>
+                <textarea name="message" rows="4" placeholder="Hi! I saw you want to learn..." style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem;"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-app primary full-width" style="padding: 14px; font-size: 1.05rem;">Send Request</button>
+        </form>
+    </div>
+</div>
+<% } %>
+
+<%- include('./partials/footer.ejs') %>

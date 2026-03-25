@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'SkillSwap' %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <% if(typeof user !== 'undefined' && user) { %>
+        <div class="app-layout">
+            <!-- Sidebar -->
+            <aside class="app-sidebar">
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-layer-group"></i> SkillSwap
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="/dashboard" class="<%= title === 'Dashboard' ? 'active' : '' %>"><i class="fa-solid fa-house"></i> Dashboard</a>
+                    <a href="/users/browse" class="<%= title === 'Browse Users' ? 'active' : '' %>"><i class="fa-solid fa-compass"></i> Browse</a>
+                    <a href="/requests" class="<%= title === 'Skill Requests' ? 'active' : '' %>"><i class="fa-solid fa-envelope"></i> Requests</a>
+                    <a href="/users/skills" class="<%= title === 'Manage Skills' ? 'active' : '' %>"><i class="fa-solid fa-book-open"></i> Skills & Expertise</a>
+                    <a href="/users/settings" class="<%= title === 'Settings' ? 'active' : '' %>"><i class="fa-solid fa-gear"></i> Settings</a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <a href="/auth/logout" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                </div>
+            </aside>
+            
+            <!-- Main Content Area -->
+            <div class="app-main">
+                <header class="app-topbar">
+                    <div class="topbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search skills, users, or topics...">
+                    </div>
+                    <div class="topbar-actions">
+                        <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                        <div class="user-profile-btn">
+                            <div class="avatar-small"><%= user.name.charAt(0).toUpperCase() %></div>
+                            <span><%= user.name.split(' ')[0] %></span>
+                        </div>
+                    </div>
+                </header>
+                <div class="app-content-wrapper">
+    <% } else { %>
+        <!-- Public Navbar -->
+        <header class="public-navbar">
+            <div class="container nav-content">
+                <a href="/" class="logo"><i class="fa-solid fa-layer-group"></i> SkillSwap</a>
+                <nav class="nav-links">
+                    <a href="#">Explore</a>
+                    <a href="#">How it Works</a>
+                    <a href="#">Community</a>
+                </nav>
+                <div class="nav-auth">
+                    <a href="/login" class="nav-login">Log in</a>
+                    <a href="/register" class="btn primary small">Create account</a>
+                </div>
+            </div>
+        </header>
+        <main class="public-main">
+    <% } %>

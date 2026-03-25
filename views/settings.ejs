@@ -1,0 +1,55 @@
+<%- include('./partials/header.ejs') %>
+
+<div style="max-width: 900px; margin: 0 auto; width: 100%;">
+    <div style="margin-bottom: 30px;">
+        <h2 class="page-title">Account Settings</h2>
+        <p class="page-subtitle">Manage your personal information, contact methods, and preferences.</p>
+    </div>
+
+    <form action="/users/settings/update" method="POST" class="card-app">
+        <h3 class="card-title">Public Profile Info</h3>
+        
+        <div style="display: flex; gap: 30px; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 30px;">
+            <div style="width: 150px; text-align: center;">
+                <div class="avatar-lg" style="width: 100px; height: 100px; border-radius: 50%; background: #e0f2fe; color: #0284c7; font-size: 3rem; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-weight: 700;">
+                    <%= fullUser.name.charAt(0).toUpperCase() %>
+                </div>
+                <button type="button" class="btn-app outline small" style="margin-top: 15px;">Change Avatar</button>
+            </div>
+            
+            <div style="flex: 1;">
+                <div style="margin-bottom: 20px;">
+                    <label for="name" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">Display Name</label>
+                    <input type="text" id="name" name="name" value="<%= fullUser.name %>" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label for="bio" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">Professional Bio</label>
+                    <textarea id="bio" name="bio" rows="4" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem;"><%= fullUser.bio %></textarea>
+                    <small style="color: #64748b; margin-top: 5px; display: block;">Tell others about your background and what you're looking for.</small>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="card-title">Contact Information</h3>
+        
+        <div style="margin-bottom: 25px;">
+            <label for="email" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">Email Address <span style="color: #ef4444; font-size: 0.8rem;">(Cannot be changed)</span></label>
+            <input type="email" id="email" value="<%= fullUser.email %>" disabled style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem; background: #f8fafc; color: #94a3b8; cursor: not-allowed;">
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <label for="contactInfo" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">Preferred Contact Method / Links</label>
+            <div style="display: flex; gap: 10px;">
+                <span style="background: #f1f5f9; border: 1px solid var(--border); color: #64748b; padding: 12px 15px; border-radius: 8px; border-right: none; display: flex; align-items: center;"><i class="fa-solid fa-link"></i></span>
+                <input type="text" id="contactInfo" name="contactInfo" value="<%= fullUser.contactInfo %>" placeholder="e.g. LinkedIn URL, Discord tag, or alternate Email" style="flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem;">
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 25px;">
+            <button type="submit" class="btn-app primary" style="padding: 12px 30px; font-size: 1.05rem;"><i class="fa-solid fa-check"></i> Save Changes</button>
+        </div>
+    </form>
+</div>
+
+<%- include('./partials/footer.ejs') %>

@@ -1,0 +1,86 @@
+<%- include('./partials/header.ejs') %>
+
+<div class="auth-split">
+    <div class="auth-left">
+        <h1>SkillSwap</h1>
+        <p>Join the intellectual exchange. Discover experts, connect seamlessly, and launch your journey towards mastery.</p>
+        <div style="margin-top: 60px;">
+            <div style="display:flex; align-items:center; gap:15px; margin-bottom: 30px;">
+                <div style="width: 50px; height:50px; border-radius:12px; background: rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size: 1.5rem;"><i class="fa-solid fa-bolt" style="color:var(--accent-col);"></i></div>
+                <div>
+                    <strong style="display:block; font-size: 1.1rem;">Fast Matchmaking</strong>
+                    <span style="color:#9ca3af; font-size: 0.9rem;">Find exactly who you need in seconds.</span>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <div style="width: 50px; height:50px; border-radius:12px; background: rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size: 1.5rem;"><i class="fa-solid fa-shield-halved" style="color:var(--accent-col);"></i></div>
+                <div>
+                    <strong style="display:block; font-size: 1.1rem;">Secure Community</strong>
+                    <span style="color:#9ca3af; font-size: 0.9rem;">Verified skill ratings and safe interactions.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right" style="padding: 40px 0;">
+        <div class="auth-form-container large" style="margin: auto 40px;">
+            <h2>Create Account</h2>
+            <p>Enter your details and setup your initial skills to start.</p>
+            <form action="/auth/register" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="form-section-title"><i class="fa-solid fa-puzzle-piece" style="margin-right: 8px;"></i> Initial Skill Setup</div>
+
+                <div class="form-grid">
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom: 8px;">I can offer (Optional)</label>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <input type="text" name="offeredSkillName" placeholder="E.g., CSS, Piano">
+                        </div>
+                        <div class="form-group">
+                            <select name="offeredSkillLevel">
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="Expert">Expert</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom: 8px;">I want to learn (Optional)</label>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <input type="text" name="requestedSkillName" placeholder="E.g., Python, Cooking">
+                        </div>
+                        <div class="form-group">
+                            <select name="requestedSkillLevel">
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="Expert">Expert</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary full-width" style="margin-top: 20px;">Create your profile</button>
+            </form>
+            <div style="text-align: center; margin-top: 30px; font-size: 0.9rem; color: var(--text-secondary);">
+                Already part of the network? <a href="/login" style="color: var(--primary-col); font-weight: 600;">Log in</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('./partials/footer.ejs') %>
